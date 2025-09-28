@@ -1,0 +1,70 @@
+Create a Python script that generates musical bingo cards as PDF files with the following requirements:
+
+CORE FUNCTIONALITY:
+- Generate bingo cards in 5x5 grid format with a header row (total 6x5 layout)
+- Center square must be "FREE" or "*" 
+- One bingo card per A4 page in PDF format
+- Read song list from external text file (one song per line)
+- Use command line arguments to specify number of sheets to generate
+
+CLI INTERFACE:
+- Accept --sheets or -s argument for number of cards to generate
+- Accept --songs or -f argument for input file path
+- Accept --output or -o argument for output PDF filename (default: bingo_cards.pdf)
+- Accept --title or -t argument for custom header text (default: "Musical Bingo")
+- Accept --check flag to validate song file without generating cards
+- Accept --runlist or -r argument for number of shuffled runlists to generate (default: 1)
+- Include --help option with usage instructions
+
+ERROR HANDLING:
+- Check if song file exists and is readable
+- Verify there are enough unique songs (minimum 24 songs needed per card)
+- Calculate and suggest minimum recommended songs: (number of cards × 15) + 24 for good variety
+- Alert user if insufficient songs available with specific count needed
+- Handle file I/O errors gracefully
+- Validate number of sheets is positive integer
+- Handle empty or malformed song files
+
+PDF GENERATION:
+- Use reportlab library for PDF creation
+- A4 page size with proper margins
+- Clear, readable font (Arial or similar, size 10-12)
+- Grid layout with borders around each cell
+- Header at top of each page ("Musical Bingo" or custom title)
+- Center "FREE" cell visually distinct (bold, different background)
+- Proper cell sizing to fit song titles without overflow
+
+SONG SELECTION:
+- Randomly select 24 unique songs per card (excluding center FREE space)
+- Ensure no duplicate songs on same card
+- Different random selection for each card generated
+- Strip whitespace from song names
+- Handle songs with special characters properly
+
+TEXT HANDLING:
+- Expect song format: "Song Title - Artist Name" in input file
+- Truncate long song titles to fit in cells
+- Handle Unicode characters in song names
+- Skip empty lines in song file
+- Case-insensitive duplicate detection
+
+OUTPUT:
+- Save with specified filename or default "bingo_cards.pdf"
+- Print confirmation message with stats and emojis showing cards generated and songs used
+- Show total songs loaded from file
+
+DEPENDENCIES:
+- Use argparse for CLI arguments
+- Use reportlab for PDF generation
+- Use random module for song selection
+- Standard library modules only (except reportlab)
+
+ADDITIONAL FEATURES:
+- Include usage example in help text
+- Validate PDF was created successfully
+- Add --check functionality to validate song file and show statistics without generating
+- Generate 1 shuffled runlist page by default at end of PDF
+- --runlist flag specifies number of additional runlist pages (2, 3, 4, etc.)
+- Runlists should contain all songs in random order for calling during game
+
+Make the code clean, well-commented, and production-ready with proper error handling and user-friendly messages.
